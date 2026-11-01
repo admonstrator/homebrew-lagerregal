@@ -42,6 +42,8 @@ whosthere = "Networking"
 rustdesk = "Networking"
 wget = "Networking"
 curl = "Networking"
+moose = "Networking"
+townwifi = "Networking"
 
 # --- Security ---
 hashcat = "Security"
@@ -114,6 +116,7 @@ btop = "Monitoring"
 glances = "Monitoring"
 netdata = "Monitoring"
 telegraf = "Monitoring"
+livetail = "Monitoring"
 
 # --- Databases ---
 postgresql = "Databases"
@@ -191,6 +194,9 @@ visual-studio-code = "Dev Tools & Languages"
 android-studio = "Dev Tools & Languages"
 chrome-cli = "Dev Tools & Languages"
 mas = "Dev Tools & Languages"
+fauxpas = "Dev Tools & Languages"
+marble = "Dev Tools & Languages"
+udig = "Dev Tools & Languages"
 
 # --- AI & Machine Learning ---
 cursor = "AI & Machine Learning"
@@ -226,6 +232,7 @@ shutter-encoder = "Media & Graphics"
 shottr = "Media & Graphics"
 viz = "Media & Graphics"
 canva = "Media & Graphics"
+google-trends = "Media & Graphics"
 
 # --- Documents & PDF ---
 foxitreader = "Documents & PDF"
@@ -287,6 +294,8 @@ microsoft-teams = "Communication & Browsers"
 vivaldi = "Communication & Browsers"
 whatsapp = "Communication & Browsers"
 microsoft-auto-update = "Communication & Browsers"
+helium = "Communication & Browsers"
+spillo = "Communication & Browsers"
 
 # --- Archives & Compression ---
 cabextract = "Archives & Compression"
@@ -315,6 +324,9 @@ fd = "Productivity"
 calcurse = "Productivity"
 maccy = "Productivity"
 tlrc = "Productivity"
+backlog = "Productivity"
+popmaker = "Productivity"
+speedcrunch = "Productivity"
 
 # --- Version & Build Tools ---
 tfenv = "Version & Build Tools"
@@ -336,6 +348,10 @@ multipass = "Virtualization"
 vmware-fusion = "Virtualization"
 crossover = "Virtualization"
 
+# --- Peripherals & Input ---
+cmd-eikana = "Peripherals & Input"
+switchkey = "Peripherals & Input"
+
 # Evaluated top to bottom; the first category whose keyword appears in a
 # package's name + `desc` wins. More specific categories are listed before
 # more generic ones, and three "catch-all-ish" categories are deliberately
@@ -354,15 +370,31 @@ crossover = "Virtualization"
 #     the leading space is not alphanumeric, so the boundary rule is
 #     skipped and the trailing space blocks "identifier"/"aim".
 
+
 [[heuristic]]
 category = "Security"
 keywords = [
   "security", "exploit", "vulnerab", "penetration", "malware", "antivirus",
-  "password crack", "password manager", "password vault", "login vault",
-  "forensic", "intrusion", "brute force", "reverse engineer", "privacy",
-  "rootkit", "keylogg", "phishing", "two-factor", "one-time password",
-  "totp", "yubikey", "hardening", "secrets", "cve ", "sandbox escape",
-  "credentials", "audit tool", "threat",
+  "password crack", "password manager", "password vault", "login vault", "forensic",
+  "intrusion", "brute force", "reverse engineer", "privacy", "rootkit", "keylogg",
+  "phishing", "two-factor", "one-time password", "totp", "yubikey", "hardening",
+  "secrets", "cve ", "sandbox escape", "credentials", "audit tool", "threat",
+  "supply chain", "fuzzer", "fuzzing", "steganograph", "authentication",
+  "authenticator", "oauth", "openid", "saml", "kerberos", "access control",
+  "privilege", "passphrase", "eid-client", "electronic identification", "siem",
+  "osint", "attack surface", "adblock", "ad-block", "inspecting installer",
+  "gatekeeper", "notarization", "endpoint", "spyware", "trojan", "owasp", "burp",
+  "snort", "sbom", "bill of materials", "integrity", "authorization", " audit ",
+  "auditing", "compliance", " cipher", "blockblock", "lulu", "oversight",
+  "ransomwhere", "reikey", "whatsyoursign", "auth0", "ente auth", "radius", "sniffer",
+  "interceptor", "recon", "bloodhound", "dylib hijacking", "wordlist", "port-knock",
+  "keytab", "u2f", "digital investigation", "dossier", "fingerprint ike",
+  "content discovery", "proof-of-work", "store, and distribute sensitive data",
+  "os fingerprinting", "release manifest", "password generator", "registry hive",
+  "denial of service", "piecewise hashing", "vetting of open source dependencies",
+  "vex metadata", "key generation", "belgian eid", "attack detector",
+  "censorship circumvention", "data hashing", "protect against process injection",
+  "unlock your computer", "secret manager", "link analysis",
 ]
 # A privacy-focused *browser* is a browser; a TLS/crypto library belongs
 # under Cryptography. Both used to be swallowed by "privacy"/"security".
@@ -376,58 +408,98 @@ category = "AI & Machine Learning"
 keywords = [
   "machine learning", "language model", " llm", "llm ", "artificial intelligence",
   "neural network", "generative ai", "openai", "computer vision", "deep learning",
-  # The current generation of CLI/desktop AI tooling describes itself as
-  # "AI <something>" or by vendor name, none of which the older keywords
-  # above catch - claude-code, codex, gemini-cli and friends all used to
-  # land in Productivity ("terminal") or Uncategorized.
-  " ai ", "ai-powered", "ai coding", "ai agent", "ai assistant", "ai model",
-  "ai chat", "ai desktop", "coding agent", "coding assistant",
-  "chatgpt", "anthropic", "claude", "copilot", "gemini-cli", "google gemini",
-  "ollama", "llama", "hugging face", "huggingface", "transformers",
-  "inference", "embeddings", "stable diffusion", "text-to-speech",
-  "speech recognition", "speech-to-text", "tensorflow", "pytorch",
-  "model context protocol", "prompt engineering",
+  " ai ", "ai-powered", "ai coding", "ai agent", "ai assistant", "ai model", "ai chat",
+  "ai desktop", "coding agent", "coding assistant", "chatgpt", "anthropic", "claude",
+  "copilot", "gemini-cli", "google gemini", "ollama", "llama", "hugging face",
+  "huggingface", "transformers", "inference", "embeddings", "stable diffusion",
+  "text-to-speech", "speech recognition", "speech-to-text", "tensorflow", "pytorch",
+  "model context protocol", "prompt engineering", "ai-enhanced", "ai-native",
+  "ai-assisted", "mcp server", "mcp-server", "mcp client", "govern agents", "agentic",
+  "autonomous agent", "multi-agent", "dictation", "transcrib", "transcription",
+  "whisper", "mlx", "tensor", "onnx", "cuda", "deepseek", "neural", "natural language",
+  "nlp", "gradient boosting", "scikit", "alexa", "siri", "gemini", "jan ",
+  "open-webui", "langflow", "trae", "aide", "void", "zed", " sweep", "kilo", "ai/ml",
+  "model serving", "cursor-cli", "text classification", "conditional random",
+  "morphological", "agent skills", "agent-native", "gpt-powered", "voice to text",
+  "machine-learning",
 ]
 # "gemini" is also an internet protocol with its own browsers/servers, and
 # "claude"/"llama" can show up as a font or an animal package name.
-exclude = ["gemini protocol", "gemini client", "gemini server", "font-"]
+exclude = [
+  "gemini protocol", "gemini client", "gemini server", "font-",
+]
 
 [[heuristic]]
 category = "DNS"
-keywords = ["dns", "ddns", "subdomain", "domain name system", "name server", "nameserver", "whois"]
+keywords = [
+  "dns", "ddns", "subdomain", "domain name system", "name server", "nameserver",
+  "whois", "domain name", " resolv", "dyn-updater", "adguard", "pi-hole", "route 53",
+]
 
 [[heuristic]]
 category = "Cryptography"
 keywords = [
-  "cryptograph", "encrypt", " tls", "ssl", "certificate", "pgp", "gpg",
-  # Short keywords above now require a word boundary, so the compounds
-  # they used to catch mid-word need naming explicitly.
-  "openssl", "libressl", "openpgp", "gnupg",
-  "transport layer security", "public key", "private key", "x.509",
-  "pkcs", "cipher", "keychain", "digital signature", "signing key",
-  "secret management", "hashing algorithm", "key derivation",
+  "cryptograph", "encrypt", " tls", "ssl", "certificate", "pgp", "gpg", "openssl",
+  "libressl", "openpgp", "gnupg", "transport layer security", "public key",
+  "private key", "x.509", "pkcs", "keychain", "digital signature", "signing key",
+  "secret management", "hashing algorithm", "key derivation", "hash function",
+  "hashing function", "hash algorithm", "blake2", "blake3", "argon2", "scrypt",
+  "ed25519", "elliptic curve", "rsa ", "aes ", "acme client", "ca bundle", "smartcard",
+  "smart card", "secure enclave", "electronic signing", "checksum", "message digest",
+  "stunnel",
 ]
 
 [[heuristic]]
 category = "Cryptocurrency"
-keywords = ["cryptocurrency", "cryptocurrencies", "crypto wallet", "hardware wallet", "blockchain", "bitcoin", "ethereum", "litecoin", "crypto asset", "coin wallet", "digital currency", " nft "]
+keywords = [
+  "cryptocurrency", "cryptocurrencies", "crypto wallet", "hardware wallet",
+  "blockchain", "bitcoin", "ethereum", "litecoin", "crypto asset", "coin wallet",
+  "digital currency", " nft ", "solidity", "smart contract", "solana", "polkadot",
+  "monero", "trezor", "ipfs", "nostr", "tendermint",
+]
 
 [[heuristic]]
 category = "Networking"
 keywords = [
   "network", "packet", "firewall", "vpn", "proxy", "tunnel", "load balanc",
-  "bandwidth", "traffic analy", "port scan",
-  "http server", "web server", "http/", "https ", "ssh ", " ssh", "sftp",
-  "ftp ", "socket", "tcp", "udp", "quic ", "rsync", "file transfer",
-  "wifi", "wi-fi", "ip address", "port forward", "mesh network", "airdrop",
-  "download manager", "reverse tunnel", "curl", "file synchronization",
-  "file sync", "serial client", "remote desktop", "web scrap",
-  "bittorrent", "torrent", "link checker",
+  "bandwidth", "traffic analy", "port scan", "http server", "web server", "http/",
+  "https ", "ssh ", " ssh", "sftp", "ftp ", "socket", "tcp", "udp", "quic ", " rsync",
+  "file transfer", "wifi", "wi-fi", "ip address", "port forward", "mesh network",
+  "airdrop", "download manager", "reverse tunnel", "curl", "file synchronization",
+  "file sync", "serial client", "remote desktop", "web scrap", "bittorrent",
+  " torrent", "link checker", "http client", "http request", "http load",
+  "http traffic", "webrtc", "rtmp", "rtsp", "rist", "reliable transport", "smb",
+  "samba", "nfs ", "webdav", "ftp server", "telnet", "serial port", "serial console",
+  "serial-over-lan", "modbus", "netflow", "bgp", "routing", "router", "switching",
+  "vlan", "nat ", "stun", "upnp", "tailscale", "nebula", "wireguard", "openvpn",
+  "shadowsocks", "xray", " clash", " surge", "aria2", "downloader", "download video",
+  "download file", "download tool", "streaming", " streamer", " casting", "chromecast",
+  "dlna", "rdp", "vnc", "kvm software", "sharemouse", "synergy", "anydesk",
+  "teamviewer", "moonlight", "sunshine", "speed test", "speedtest", "latency", "ping ",
+  "traceroute", "netcat", "subnet", "cidr", "mac address", "ethernet", "wireless",
+  "software-defined radio", "sdr ", "ham radio", "amateur radio", "morse code", "ipv6",
+  "asn ", "mikrotik", "netbox", "wireshark", "download accelerator", "downloading",
+  "uploads", "caldav", "carddav", "gateway", "peer-to-peer", "p2p", "remote access",
+  "remote control", "screen sharing", "localsend", "wormhole", "send ", "evans",
+  "postman", "ble ", "dhcp", "ipmi", "icecast", "http response", "scraper", "dav",
+  " cisco", "communications service", "softphone", "broadcatching", "webserver",
+  "http version", "web proxies", "multicast", "sctp", "check the internet",
+  "tile server", "cgi ", "direct connect", "openlist", "internet draft",
+  "pluggable transport", "socks5", "socks-friendly", "ntop", "openiothub",
+  "onion-location", "rtp data", "spice protocol", "http accelerator",
+  "wait for a port", "hostname, domain, and ip lookup", "openziti", "screen mirroring",
+  "configure transceivers", "internet connection status", "control computers fast",
+  "open internet", "public urls and .local", "remote connections", "remote management",
+  " share screens", "switch hosts", "synology", "screen and application forwarding",
+  "friendly personal server", "middlebox", "netfilter", "static content",
+  "securely share",
 ]
 # "rsync"/"ssh" are strong networking signals but appear in tools that are
 # really about something else: rclone ("Rsync for cloud storage") is cloud
 # storage, tabby ("Terminal emulator, SSH and serial client") is a terminal.
-exclude = ["cloud storage", "terminal emulat", "terminal-emulat"]
+exclude = [
+  "cloud storage", "terminal emulat", "terminal-emulat",
+]
 
 [[heuristic]]
 category = "Fonts"
@@ -437,54 +509,123 @@ category = "Fonts"
 # Listed above Media & Graphics so font *rendering/shaping* libraries
 # (freetype, harfbuzz, fontconfig) file as Fonts rather than as graphics.
 keywords = [
-  "font-", "typeface", "font family", "font editor", "render fonts",
-  "font render", "text shaping", "opentype", "truetype", "font config",
-  "fontconfig", "glyph",
+  "font-", "typeface", "font family", " font editor", "render fonts", "font render",
+  "text shaping", "opentype", "truetype", "font config", "fontconfig", "glyph",
+  "fonts", "typography", "nerd font", "woff", "x font", "otf", "ttf", "font manager",
 ]
 
 [[heuristic]]
 category = "Media & Graphics"
 keywords = [
   "video", "audio codec", "audio editor", "image editing", "image manipulat",
-  "screen record", "transcod", "photo editing", "screenshot", "music",
-  # Image *formats* used to fall through to Archives & Compression on the
-  # word "compression" - they are graphics, not archivers.
-  "image format", "image compression", "image processing", "image loading",
-  "media player", "multimedia", "audio player", "audio driver", "codec",
-  "vector graphics", "graphics library", "graphics editor", "3d creation",
-  "3d modeling", "rendering", "raster", "color management", "icc profile",
-  "animation", "subtitle", "webcam", "camera", "photo", "png", "jpeg",
-  "svg", "gif ", "audio streams", "sound", "image editor", "image file format",
-  "graph visualization", "data visualization", "exif", "high dynamic-range",
-  "colour", "wallpaper", "video encoder", "drawing", "3d modell", "3d cad",
-  "cad modell", "barcode", "speech synthes", "matroska", "media files",
-  "plotting", "solid modell", "decoder", "encoder", "mp3", "av1",
+  "screen record", "transcod", "photo editing", "screenshot", "music", "image format",
+  "image compression", "image processing", "image loading", "media player",
+  "multimedia", "audio player", "audio driver", " codec", "vector graphics",
+  "graphics library", "graphics editor", "3d creation", "3d modeling", "rendering",
+  "raster", "color management", "icc profile", "animation", "subtitle", "webcam",
+  "camera", "photo", "png", "jpeg", "svg", "gif ", "audio streams", "sound",
+  "image editor", "image file format", "graph visualization", "data visualization",
+  "exif", "high dynamic-range", "colour", "wallpaper", "video encoder", "drawing",
+  "3d modell", "3d cad", "cad modell", "barcode", "speech synthes", "matroska",
+  "media files", "plotting", "solid modell", "decoder", "encoder", "mp3", "av1",
+  "audio", "graphics", " graphic ", " image ", "images", "imaging", "picture",
+  "canvas", "paint", "sketch", "pixel", "sprite", "texture", "shader", "vulkan",
+  "opengl", "metal ", "directx", "ray trac", "raytrac", "3d ", "mesh", "voxel", "gimp",
+  "inkscape", "affinity", "lightroom", "final cut", "ffmpeg", "gstreamer", "vlc",
+  "iina", "plex", "jellyfin", "sonarr", "spotify", "itunes", "deezer", "last.fm",
+  "id3", "tagger", "podcast", "radio", "vst", "ladspa", "lv2", "daw", "sampler",
+  "sequencer", "ableton", "logic pro", "dj ", "mixing", "loudness", "waveform",
+  " tuner", "guitar", "piano", "chord", "lilypond", "karaoke", "lyrics", "dvd",
+  "blu-ray", "iso9660", "udf", "disk format", "mkv", "mp4", "webm", "ogg", "opus",
+  "wav ", "aac", "alac", "dsd", "avif", "webp", "tiff", "hdr", "dng", "nef", "palette",
+  "contrast", "icon ", "icons", "avatar", "poster", "mockup", "wireframing",
+  "prototyping", "figma", "zeplin", "framer", "dither", "ascii art", "ansi art",
+  "screensaver", "screen saver", " visualizer", "visualiser", "elgato", "ndi ", "dmx",
+  "lighting control", "obs ", "twitch", "youtube", "bilibili", "tiktok", "instagram",
+  "pixiv", "manga", "comic", "anime", "storyboard", "avi ", "bwf", "cddb", "speech",
+  "song", "album", "playlist", "tracks", "playback", "recorder", "recording", "lens",
+  "raw ", "xmp", "icc", "rgb", "animate", "compositing", "nonlinear", " encode",
+  "decode", "demux", "bitmap", "material", "cad", "rhino", "gcode", "laser cut", "cnc",
+  "xtool", "silhouette", "synth", "cinema", "netflix", "lego", "graphing",
+  "visualization", "charts", "gifs", "movies into", "vocoder", "stereophonic",
+  "realsense", "mediaconch", "movie player", "distance field", "acoustic spectrum",
+  "swf manipulation", "interactive generation of figures", "scoring software",
+  "screen annotation", "abstract artwork", "fender", "intercom", "m3u",
+  "media organiser", "media manager", "media management", "media server",
+  "media center", "laser engraving", "learn to play your instrument", "text-based art",
+  "native instruments", "tools & plugins for ndi", "media asset", "generative design",
+  "interactive interfaces", "adobe indesign", "interactive prototypes",
+  "background removal", "røde", "on-set player", "pattern making", "risograph",
+  "design and collaborate in 3d", "steinberg", "interior design", "remote concert",
+  "frequency analyzer", "subdivision modeller", "screen capturing", "screen capture",
+  "stremio", "structure-from-motion", "fabfilter", "virtual globe",
 ]
 # "video" is a strong signal for media tools, but a videogame is a game.
-exclude = ["videogame", "video game", "video conferenc", "video call", "video meeting"]
+exclude = [
+  "videogame", "video game", "video conferenc", "video call", "video meeting",
+]
 
 [[heuristic]]
 category = "Documents & PDF"
 keywords = [
   "pdf", "document editor", "markdown", "word processing", "note-taking",
-  "note taking", "knowledge base", "ocr", "optical character recognition",
-  "latex", "texlive", "tex live", "tex distribution", "typesetting",
-  "epub", "ebook", "spreadsheet", "office suite", "presentation",
-  "postscript", "diagram software", "wiki", "bibliograph", "e-book", "e-books",
-  "text formats", "manual page",
+  "note taking", "knowledge base", "ocr", "optical character recognition", "latex",
+  "texlive", "tex live", "tex distribution", "typesetting", "epub", " ebook",
+  "spreadsheet", "office suite", " presentation", "postscript", "diagram software",
+  "wiki", "bibliograph", "text formats", "manual page", "word processor", "plain text",
+  "plain-text", "rtf", "odf", "asciidoc", "restructuredtext", "typst", "groff", "roff",
+  "manpage", "dita", "chm ", "djvu", "mobi", "bibtex", "endnote", "anki",
+  "spaced repetition", "mind map", "whiteboard", "diagram", "mermaid", "graphviz",
+  "excalidraw", "omnigraffle", "archimate", "bpmn", "architecture decision", " writer",
+  "novel", "journal", "diary", "blog", "publishing", "book", "dictionary", "thesaurus",
+  "translation", "translator", "translate", "grammar", "invoice", "accounting", "tax ",
+  "finance", "financial", "budget", "expense", "ledger", "csv", "tsv", "parquet",
+  "avro", "arrow", "excel", "xlsx", "numbers", "banking", "bank ", "stock", "trading",
+  "portfolio", "crypto", "wallet", "money", "crm", "tex ", "paper", " article",
+  " research", "academic", "knowledge", "zettelkasten", "evernote", "bear", "fsnotes",
+  "notational", "simplenote", "apple notes", "highlights", " learning", "education",
+  " course", "bible", "quran", "genealogy", "recipe", "mela", "document", "gpx",
+  "cms ", " diction", "economic model", "linguistic", "ispell", "languagetool",
+  "text formatting", "zathura", "kiwix", "enterprise content management", "pandoc",
+  "card production", "ppt-based", "e-reader", "drafting environment", "spell-checking",
+  "page layout", "insensitive", "technical writing",
 ]
 
 [[heuristic]]
 category = "Monitoring"
-keywords = ["monitor", "metrics", "observability", "log aggregat", "dashboard", "telemetry", "profiler", "profiling", "benchmark", "load testing", "tracing", "uptime", "alerting"]
+keywords = [
+  "monitor", " metrics", "observability", "log aggregat", "dashboard", "telemetry",
+  "profiler", "profiling", "benchmark", "load testing", "tracing", "uptime",
+  "alerting", " logging", "log file", "logfile", "log viewer", "log analy", "syslog",
+  "otel", "zipkin", "datadog", "new relic", "sentry", "elastic", "fluentd", "loki",
+  "tempo", "mimir", "thanos", "victoria", "nagios", "healthcheck", "incident",
+  "flamegraph", "ebpf", "sysdig", "falco", "osquery", "performance-testing", "stress",
+  "top-like", "blazemeter", "diagnostic", "ping", "throughput", "traffic", "log tail",
+  "log collection", "pprof", "flame graph", "performance analysis", "logstash",
+  "logs for", "cluster management", "pid number", "ps and top", "event correlation",
+  "process supervision", "supervision software", "process control", "log explorer",
+  "measure the computer system", "htop on steroids", "built-in fans",
+]
 
 [[heuristic]]
 category = "Databases"
 keywords = [
-  "database", " sql", "key-value store", "document store", "time series",
-  "postgres", "mysql", "mariadb", "sqlite", "redis", "mongodb", "rdbms",
-  "relational", "data warehouse", "columnar", "query engine", "olap",
-  "odbc", "jdbc", "migrations",
+  "database", " sql", "key-value store", "document store", "time series", "postgres",
+  "mysql", "mariadb", "sqlite", "redis", "mongodb", "rdbms", "relational",
+  "data warehouse", "columnar", "query engine", "olap", "odbc", "jdbc", "migrations",
+  "nosql", "in-memory", "memcached", "valkey", "tidb", "dynamodb", "cassandra",
+  "couchbase", "neo4j", "clickhouse", "snowflake", "bigquery", "redshift", "spark",
+  "flink", "kafka", "pulsar", "rabbitmq", "activemq", "nats", "nsq", "mosquitto",
+  "emqx", "zookeeper", "etcd", "raft", "leveldb", "lucene", "algolia", "vespa",
+  "weaviate", "chroma", "oracle", "firebird", "vertica", "spatialite", "atlas",
+  "sequel", "core data", "core-data", "pocketbase", "appwrite", "queue server",
+  "tarantool", "search engine", "clustering engine", "full-text search", "data store",
+  "datastore", "iceberg", "airflow", "rq ", "arq ", "etl", "chaos db", "orm ",
+  "transaction manager", "datasette", "data integration", "metadata lake",
+  "shotgun datasets", "hadoop-based", "business intelligence",
+  "detecting logic bugs in dbms", "rdf triplestore", "sparql", "data-sync realtime",
+  "data explorer", "data modelling", "mongo db", "data mining", "data analytics",
+  "tableau", "static datasets", "hashtable",
 ]
 
 [[heuristic]]
@@ -493,24 +634,40 @@ category = "Virtualization"
 # ("Generic machine emulator and virtualizer") is a hypervisor, not a
 # console emulator, and lima/colima/utm are VMs before they are cloud.
 keywords = [
-  "virtual machine", "virtualization", "virtualisation", "hypervisor",
-  "vm ", " vms", "qemu", "wine", "windows applications", "windows software",
-  "compatibility layer to run", "run windows",
-  "emulator and virtualizer", "guest os", "linux vm",
+  "virtual machine", "virtualization", "virtualisation", "hypervisor", "vm ", " vms",
+  "qemu", "wine", "windows applications", "windows software",
+  "compatibility layer to run", "run windows", "emulator and virtualizer", "guest os",
+  "linux vm", "kvm", "proxmox", "libvirt", "vagrant", " packer", "lima", "finch",
+  "parallels", "vmware", "virtualbox", "cirrus", "playonmac", "bochs", "pcem", "simh",
+  "hercules", "chroot", "lxc", "incus", "virtio-fs", "virtual apple macintosh",
+  "early apple computers", "virtualised computer", "virtualized computer",
+  "32-bit computing",
 ]
 
 [[heuristic]]
 category = "Cloud & Infra"
 keywords = [
-  "cloud", "kubernetes", "container", "infrastructure as code", "orchestrat",
+  " cloud", "kubernetes", "container", "infrastructure as code", "orchestrat",
   "provisioning", "k8s", "aws", "azure", "google cloud", "gcp ", "serverless",
-  "terraform", "helm chart", "continuous delivery", "continuous integration",
-  "ci/cd", "gitops", "oci registry", "object storage", "deploy",
-  "docker", "podman", "kubectl", "openshift", "digitalocean", "firebase",
-  "fly.io", "heroku", "cloudflare", "storage service", "microservice",
-  "message broker", "event streaming", "mqtt", "remote images", "registries",
-  "amazon eks", "istio", "service mesh", "amazon s3", "amazon web",
-  "s3 service", "blob storage",
+  "terraform", "helm chart", "continuous delivery", "continuous integration", "ci/cd",
+  "gitops", "oci registry", "object storage", "deploy", "docker", "podman", "kubectl",
+  "openshift", "digitalocean", "firebase", "fly.io", "heroku", "cloudflare",
+  "storage service", "microservice", "message broker", "event streaming", "mqtt",
+  "remote images", "registries", "amazon eks", "istio", "service mesh", "amazon s3",
+  "amazon web", "s3 service", "blob storage", "nomad", "consul", "vault", "boundary",
+  "opentofu", "terragrunt", "pulumi", "crossplane", "cdk ", "ansible", "puppet",
+  "chef", "saltstack", "salt ", "cfengine", "rancher", "marathon", "helm", "jsonnet",
+  "cue ", "dhall", "tekton", "cert-manager", "envoy", "linkerd", "calico", "akamai",
+  "netlify", "vercel", "linode", "vultr", "scaleway", "ovh", "openstack", "juju",
+  "knative", "lambda", "athena", "devops", "backblaze", "seaweedfs", "alluxio",
+  "nextcloud", "owncloud", "seafile", "dropbox", "google drive", "onedrive", "icloud",
+  "aliyun", "brooklyn", "apigee", "aiven", "azion", "chainloop", "brigade", "paas",
+  "cdn", "operator", "litmus", "moto", "s3 ", "object store", "oci ", "cozystack",
+  "contabo", "akuity", "ephemeral ci", "e2b", "kube", "clusters", "htcondor",
+  "tfstate", "hosting services", "manage linux servers", "local server environment",
+]
+exclude = [
+  "point cloud",
 ]
 
 [[heuristic]]
@@ -520,100 +677,280 @@ category = "Version & Build Tools"
 # its own shape (mise, pyenv, nvm, asdf, maven, gradle, just, automake ...).
 keywords = [
   "version manager", "version management", "manage multiple", "runtime manager",
-  "install various", "build system", "build automation", "build tool",
-  "task runner", "package manager", "dependency manager", "dependency management",
-  "makefile", "make files", "configure script", "toolchain", "cross-compil",
-  "project management", "monorepo", "release automation", "artifact repository",
-  "code generator", "boilerplate", "scaffold", "cmake", "compilation",
-  "pre-commit", "conda", "pyenv", "virtualenv", "build and release",
-  "bundler", "linker", "assembler", "directing compilation",
-  "dependency updates", "package management", "tools manager", "release binaries",
+  "install various", "build system", "build automation", "build tool", "task runner",
+  "package manager", "dependency manager", "dependency management", "makefile",
+  "make files", "configure script", "toolchain", "cross-compil", "project management",
+  "monorepo", "release automation", "artifact repository", "code generator",
+  "boilerplate", "scaffold", "cmake", "compilation", "pre-commit", " conda", "pyenv",
+  "virtualenv", "build and release", "bundler", " linker", "assembler",
+  "directing compilation", "dependency updates", "package management", "tools manager",
+  "release binaries", "anaconda", "bazel", "xmake", "autoconf", "automake", "bison",
+  "yacc", "ragel", "re2c", " lemon", "antlr", "tree-sitter", "maven", "gradle", "sbt",
+  "mill", "apache ant", "jbang", "npm", "yarn", "bun", "bower", "lerna", "rush",
+  "changesets", "volta", " pip ", "flit", "setuptools", "twine", "rye", "cargo",
+  "distcc", "icecream", "lld", "binutils", "elf ", "mach-o", "dwarf", "patchelf",
+  "codesign", "gem", "rbenv", "rvm", "chruby", "ruby-install", "composer", "cpan",
+  "plenv", "luarocks", "cabal", "ghcup", "nix", "vcpkg", "homebrew", "brew ", "cask",
+  "rpm", "pacman", "asdf", "direnv", "anyenv", "jenv", "xcodes", "bitrise",
+  "periphery", "swiftlint", "swiftformat", "goreleaser", "conventional commits",
+  "commitizen", "commitlint", "lefthook", "bmake", "rake", "jenkins", "buildkite",
+  "circleci", "travis", "github actions", "gitlab-ci", "concourse", "archiva",
+  "dependabot", "nimble", "zigup", "fvm", "build reproducib", "cross development",
+  "package tool", "debian", "repository management", "wheels", "component manager",
+  "executables", "changelog", "semantic version", "bump", "publish", "packager",
+  "artifact", "tap ", "formula", "flake", "autotools", "chsrc", "procfile",
+  "license list", "licenses to", "version checker", "build pyqt",
+  "alternative to make", "manages environments across the software lifecycle",
+  "use multiple rubies", "zephyr meta-tool", "packaging environment",
+  "versioning system",
+]
+exclude = [
+  "library artifacts",
 ]
 
 [[heuristic]]
 category = "Dev Tools & Languages"
 keywords = [
-  "compiler", "programming language", "interpreter", "version control",
-  "linter", "lint ", "formatter", "code format", "static analysis",
-  "git", "language server", "debugger", " ide ", "ide for", "code editor",
-  "sdk", "jdk", "java", "python", "javascript", "typescript", "scripting language",
-  "runtime environment", "api development", "api client", "rest client",
-  "unit test", "test report", "testing system", "code coverage",
-  "parser", "regular expression", "json", "yaml", "xml", "protocol buffers",
-  "grpc", "rpc ", "developer platform", "swift", "xcode", "android",
-  "lint", "linting", "coverage", "spell check", "source code", "code search",
-  "lines of code", "automated testing", "license header", "static site",
+  "compiler", "programming language", "interpreter", "version control", "linter",
+  "lint ", "formatter", "code format", "static analysis", "git", "language server",
+  "debugger", " ide ", "ide for", "code editor", "sdk", "jdk", "java", " python",
+  "javascript", "typescript", "scripting language", "runtime environment",
+  "api development", "api client", "rest client", "unit test", "test report",
+  "testing system", "code coverage", "parser", "regular expression", "json", "yaml",
+  "xml", "protocol buffers", "grpc", "rpc ", "developer platform", " swift", "xcode",
+  "android", "lint", "linting", "coverage", "spell check", "source code",
+  "code search", "lines of code", "automated testing", "license header", "static site",
   "watch files", "environment variables", "template processor", "templating",
-  "ui toolkit", "ui framework", "gui toolkit", "application framework",
-  "openjdk", "dotnet", ".net core", "scheme language", "erlang", "ocaml",
-  "haskell", "elixir", "command language", "extension language", "metaprogramming",
-  "binary tools", "notebook", "jupyter", "sourcekit", "stream editor",
-  "awk", "sed ", "shell script", "uml", "visual diff", "diff tool",
-  "merge tool", "mocking framework", "testing framework", "openapi",
-  "documentation", "graphical user interface", "scripting interface",
-  "text processing", "man pages", "code review", "statistical computing",
+  "ui toolkit", "ui framework", "gui toolkit", "application framework", "openjdk",
+  "dotnet", ".net core", "scheme language", "erlang", "ocaml", "haskell", "elixir",
+  "command language", "extension language", "metaprogramming", "binary tools",
+  "notebook", "jupyter", "sourcekit", "stream editor", "awk", "sed ", "shell script",
+  "uml", "visual diff", "diff tool", "merge tool", "mocking framework",
+  "testing framework", "openapi", "documentation", "graphical user interface",
+  "scripting interface", "text processing", "man pages", "code review",
+  "statistical computing", "c99", "golang", "ruby", "perl", "php", " lua ", "kotlin",
+  "scala", "clojure", "dart", "flutter", "zig", "crystal", "julia", "fortran",
+  "smalltalk", "prolog", "lisp", "c#", "vala", "wasm", "wasi", "llvm", "rustc",
+  " pyright", "ruff", "black", "selenium", "appium", "catch2", "asan", "debug",
+  "disassembl", "reverse-engineer", "hex editor", "hexdump", "binary file",
+  "binary diff", " lexer", "tokenizer", "transpil", "minif", "obfuscat", "prettier",
+  "eslint", " biome", "clippy", "gofmt", "sonar", "codeql", "graphql", "apollo",
+  "thrift", "msgpack", "cbor", "toml", "hcl", "sexp", "s-expression", "xslt", "jq",
+  "fq", "css", "sass", "less", "vite", "swc", "react", "vue", "angular", "next.js",
+  "nuxt", "gatsby", "electron ", "tauri", "tcl", "sdl", "sfml", "raylib", "godot",
+  " unity", "gamemaker", "rpg maker", "iphone", "tvos", "app store", "forgejo",
+  "codeberg", "difftastic", "kdiff3", "araxis", "kaleidoscope", "mercurial",
+  "subversion", "svn", "p4 ", "fossil", "cvs", "rcs", " patch", "quilt",
+  "visual studio", "pycharm", "clion", "atom", "textmate", "bbedit", "coderunner",
+  " eclipse", "arduino", "esptool", "dfu-util", "bossa", "stm32", "avr", "pic ",
+  "systemverilog", "sigrok", "saleae", "prover", "solver", "coq", "lean", "z3",
+  "minizinc", "ipopt", "math", "algebra", "matrix", "blas", "eigen", "itk", "cgal",
+  "pdal", "qgis", "openstreetmap", "valhalla", "bioinformatic", "genom", " sequencing",
+  "fasta", "fastq", "bam ", "vcf", "picard", "phylo", "raxml", "rdkit", "openbabel",
+  "quantum", "fits ", "celestia", "stellarium", "phd2", "indi", "wolfram", "matlab",
+  "maxima", "pari", "singular", "gnuplot", "pythia", "netcdf", "hdf5", "adios", "cgns",
+  "dicom", " in go", "in c", "c and c++", "c/c++", "objective-c", "objc", "node.js",
+  "nodejs", "html", "protobuf", "rest ", "restful", "webhook", "gtk", "qt", "wx",
+  "beautifier", "ast", "bnf", "regex", "pattern matching", "repository",
+  "repositories", "commit", "branch", " merge", "vcs", "integration test",
+  "end-to-end", "mock", "stub", "model check", "verifier", "verification",
+  "code quality", "refactor", "ide", "neovim", "emacs", "simulator", "firmware",
+  "embedded", "fpga", "pcb", "electronic", "circuit", "hardware", "drone", "blheli",
+  "inav", "science", "scientific", " numeric", "statistic", "bayesian", "linear",
+  "integral", "polynomial", "polyhedra", "topology", "geometry", "geometric",
+  "spatial", "gis", "cartograph", "map ", " mapping", "coordinate", "meteorolog",
+  " earth", "seismic", "planet", "galaxy", "physics", "acoustics", "fluid", "dynamic",
+  "chemistry", "chemical", "protein", "dna", "rna", "variant", "assembly", "aligner",
+  "alignment", " mapper", "nanopore", "primer", "cell", "health", "hospital", "fhir",
+  " brain", "meg", " evolution", "taxonom", "architectural decision", "fuzzy lop",
+  "live reload", "rust code", " c code", "test data", "flaky test", "api testing",
+  "command-line tester", "code minimap", "code snapshot", "code into", "changing code",
+  "code checker", "preprocessor", "crates.io", "lsp ", "template language",
+  "template indenter", "development environment", "language analyzer", "repl",
+  "exercism", "radars", "developer tools", "for developers", "visual programming",
+  "website development", "web design", " app extension", "shsh", "opencl",
+  "entity component", "entity-component", "c source", "c \"scripts\"", "macro for c++",
+  "macro processing", "scheme", "ghci", "language written in", "language for the jvm",
+  "language inspired by", "luau", "develop software", "loc counter", "struct field",
+  "symbol recovery", "tag generator", "go test", "api simulation",
+  "generate interfaces", "distribute your code", "leetcode", "cyclomatic complexity",
+  "development kit", "symbolic manipulation", "de bruijn", "structural variations",
+  "manipulating reads", "finite state", "ios app", "c or c++ declarations", "gpl cver",
+  "gnu coding standards", "data modeling & code generation", "64-bit risc",
+  "moscow ml", "low-code programming", "literate-programming", "software architecture",
+  "pairwise independent combinatorial", "portable computing language",
+  "lexical analyzers", "specification language", "code generation tool",
+  "event stream", "fake name", "proof assistant", "code counter", "count code",
+  "enforce dependencies", "refer to other locations in your codebase",
+  "align line endings", "script language", "approval testing", "test management",
+  "build k6", "k6 test", "create beautiful applications", "application runtime",
+  "pair programming", "built for coding", "laravel", "crash reports",
+  "reports from crashes", "vr development", "request and response workbench",
+  "modelling environment", "domain-specific language", "interactive computing",
+  "plugin validator", "web development", "static website", "website generator",
+  "quickapp development", "create and run scripts", "symbols for apps",
+  "software modeller", "interact with the tidelift", "japanese dependency structure",
+  "see mecab", "hydrologic model", "automorphism", "process and distribute data",
+  "whole-turbine", "openkim", "bam/cram", "long-read assemblies",
+  "proximal optimization", "convex hulls", "software for data analysis",
+  "word segmentation", "spherical harmonic", "distributed systems",
+  "realtime computation", "systems of equations", "geojson", "random number",
+  "anagram", "physical systems", "folding", "plate tectonics",
+  "field-based inventories", "messy data", "cpap analysis", "oscilloscope",
+  "digitize scanned plots", "phonetics", "satellite data", "syride instruments",
+  "visualisation and analysis", "data analysis tool", "data acquisition tool",
+  "software modeling", "demangler", "style and syntax", "mfront", "gene prediction",
+  "testing tool", "better scripts", "tests writing", "model-based",
 ]
 
 [[heuristic]]
 category = "Archives & Compression"
-keywords = ["compress", "decompress", "archive utility", "archive manager", "archive format", "archiving tool", "archiv", " zip ", "unzip", "extract files", "tar file", "gzip", "lossless compress"]
+keywords = [
+  "compress", "decompress", "archive utility", "archive manager", "archive format",
+  "archiving tool", "archiv", " zip ", "unzip", "extract files", "tar file", "gzip",
+  "lossless compress", "bzip2", "pigz", "zlib", "7-zip", "lzip", "snappy", "ucl",
+  "arj", "iso ", "dmg", "pkg ", "xar", "erofs", "shrinkit", "yemuzip", "macpar",
+  "unpack",
+]
 
 [[heuristic]]
 category = "System Utilities"
 keywords = [
-  "clean up", "cleaner", "uninstall", "disk usage", "disk space",
-  "window manager", "clipboard manager", "bootable", "data recovery",
-  "menu bar app", "menu bar", "file system integration", "disk image",
-  "partition", "mount ", "backup", "dotfiles", "system information",
-  "battery", "power management", "process manager", "resize windows",
-  "sandboxing", "ntfs", "microsd", "imaging utility", "directory tree",
-  "prevents the system", "stress test",
-  "window", "launcher", "trash",
+  "clean up", "cleaner", "uninstall", "disk usage", "disk space", "window manager",
+  "clipboard manager", "bootable", "data recovery", "menu bar app", "menu bar",
+  "file system integration", "disk image", "partition", "backup", "dotfiles",
+  "system information", "battery", "power management", "process manager",
+  "resize windows", "sandboxing", "ntfs", "microsd", "imaging utility",
+  "directory tree", "prevents the system", "stress test", "window", "launcher",
+  "trash", "system service", "launchd", "systemd", " processes", "daemon", "cron",
+  "scheduler", "menubar", "touch bar", "touchbar", "notch", " spaces", "sleep",
+  "brightness", "lunar", "switchres", "resolution", "ddc", "thunderbolt", "trim",
+  "apfs", "hfs", "zfs", "fuse", "volume", "disk", "storage", "filesystem",
+  "file system", "symlink", "duplicate", "omnidisksweeper", "dust", "duf",
+  "synchroniz", "time machine", "restic", "chronosync", "apptrap", "hazel", "sensor",
+  " memory", "kernel", "kext", "dext", "boot", "spotlight", "raycast", "launchbar",
+  "quick look", "quicklook", "commander", "mysides", "sidebar", "notification",
+  "alert", "overlay", "accessibility", "airpods", "home assistant", "matter", "sonos",
+  "streamdeck", "loupedeck", "posix", "xattr", "lsof", "pstree", " pgrep", "nice",
+  "namespace", "cache", "intune", "mdm", "configuration", "dock", "shortcut", "hotkey",
+  "wake", "microphone", "restore", "update", "install", "widget", "helper", "info",
+  "macbook", "cpu ", "usb ", "fsevents", "fakeroot", "detached process",
+  "default apps", "configurator", "recover lost", "launchpad", "cd burning",
+  "caps lock", "lid closed", "quit an app", "cursor hiding", "cursor acceleration",
+  "dim background", "blur any", "dark mode", "startup items", "desktop environment",
+  "desktop components", "cut(1) clone", "numa support", "traverse directories",
+  "floppy drive", "retry a command", "repeat a command", "human-readable ansi",
+  "periodically executes", "ls_colors", "property displayer for x",
+  "optimises computer", "desktop customization", "light or dark appearance",
+  "hide all open apps", "desktop organised", "change your app's icon",
+  "ejects external drives", "keep your computer awake", "pie menu",
+  "unlock with applewatch", "plugin injection", "closing apps", "access the menu",
+  "clean, analyze, and optimize", "resize and reposition", "ups systems",
+  "accidentally quitting", "nas management", "quit one, some, or all", "quits apps",
+  "sandisk external", "login items", "all-in-one sync", "far manager",
+  "display corners", "cleanup",
+]
+exclude = [
+  "terminal emulat", "terminal-emulat",
 ]
 
 [[heuristic]]
 category = "Communication & Browsers"
 keywords = [
-  "web browser", "browser", "chat", "video call", "video conferenc",
-  "video meeting", "email client", "mail client", "messaging app",
-  "team communication", "instant messag", "irc", "matrix client",
-  "rss", "voip", "newsreader",
+  "web browser", "browser", "chat", "video call", "video conferenc", "video meeting",
+  "email client", "mail client", "messaging app", "team communication",
+  "instant messag", "irc", "matrix client", "rss", "voip", "newsreader", "telegram",
+  "whatsapp", "signal", "discord", "slack", "teams", "zoom", "element", "jabber",
+  "textual", "sip ", "blink", "livekit", "daily", "around", "krisp", "email", "mail",
+  "pop3", "smtp", "mutt", "postfix", "canary", "protonmail", "fastmail", " front",
+  "safari", "firefox", "zen ", "rambox", " station", "biscuit", "servo", "seamonkey",
+  "links", "feed", "nom", "canto", "mastodon", "bluesky", "threads", "twitter",
+  "reddit", "hacker news", "wordpress", "wechat", "dingtalk", "texts", "messenger",
+  "websites", "social", "communicat", "message", "call", "meeting", "conferenc",
+  "browsing", "google chromium", "wpe webkit", "website blocker", "business messaging",
+  "phone system", "logbook of the world", "microblogging",
 ]
 
 [[heuristic]]
 category = "Games & Emulation"
-keywords = ["game", "emulat", "gaming", "videogame", "video game", "wargam", "retro", "nintendo", "playstation", "roguelike", "arcade", "chess"]
+keywords = [
+  "game", "emulat", "gaming", "videogame", "video game", "wargam", "retro", "nintendo",
+  "playstation", "roguelike", "arcade", "chess", "scummvm", "dosbox", "exult",
+  "openrct2", "devilutionx", "gzdoom", "zandronum", "chocolate-doom", "teeworlds",
+  "minecraft", " steam", "warcraft", "roblox", "nethack", "crawl", "tome", "poker",
+  "majsoul", "sudoku", "leela", "sabaki", "tabletop", "fantasy-grounds",
+  "interactive fiction", "pokemon", "mud ", "mudlet", "tetris", "backloggery",
+  "baseball", "go-related", "dice", "shooter", "mod ", "mods", "cheat", "trainer",
+  "rom", "console", "mastermind", "skifree", "drive some car", "bomberman",
+  "colossal cave adventure", "settlers of catan", "cowsay", "evade the deadly yeti",
+  "star traders", "typing test", "zap words", "zelda", "eve online", "toontown",
+]
 # "emulat" is the useful stem for game emulators, but plenty of software
 # emulates something that has nothing to do with games. These veto it.
 # (Machine/OS emulators are caught earlier by Virtualization.)
 exclude = [
-  "terminal emulat",
-  "terminal-emulat",
-  "dumb-terminal",
-  "terminal emulation",
-  "emulator for google",
-  "emulator for aws",
-  "cloud emulator",
-  "keyboard events",
+  "terminal emulat", "terminal-emulat", "dumb-terminal", "terminal emulation",
+  "emulator for google", "emulator for aws", "cloud emulator", "keyboard events",
   "mouse and keyboard",
 ]
 
 [[heuristic]]
 category = "Peripherals & Input"
-keywords = ["keyboard", "trackpad", "touchpad", "mouse", "gesture", "input device", "game controller", "gamepad", "joystick", "usb device", "bluetooth", "printer", "scanner ", "logitech", "midi", "controller"]
+keywords = [
+  "keyboard", "trackpad", "touchpad", "mouse", "gesture", "input device",
+  "game controller", "gamepad", "joystick", "usb device", "bluetooth", "printer",
+  "logitech", "midi", " controller", "input method", "pinyin", "vietnamese input",
+  "scroll", "wacom", "tablet", "steelseries", "hhkb", "xbox", "serial", "ftdi", "i2c",
+  "hackrf", "gps", "gnss", "suunto", "cycling", " pedal", "cups", "sane", "mtp", "adb",
+  "imobiledevice", "realtek", "devices", "driver", "adapter", "receiver", "headset",
+  " scanner", "touch", "dediprog", "flash cards", "display calibration", "fn keys",
+  "japanese input", "type vietnamese", "multi-language users", "key presses on screen",
+  "companion application to muteme", "smart light", "control your computer with voice",
+  "earpods", "mirror and control your phone", "function key control", "labelwriter",
+  "microcontroller",
+]
 # A window mover driven *by* keyboard shortcuts is a window tool, not a
 # keyboard tool - System Utilities above already claims those.
-exclude = ["keyboard shortcut", "resize windows"]
+exclude = [
+  "keyboard shortcut", "resize windows",
+]
 
 [[heuristic]]
 category = "Productivity"
 keywords = [
-  "terminal", "shell", "file manager", "text editor", "file retriever",
-  "personal organizer", "file archiver", "fuzzy finder", "multiplexer",
-  "todo", "task management", "calendar", "time tracking", "productivity",
-  "snippet", "clipboard", "cheat sheet", "pager", "workflow", "automation",
-  "coreutils", "findutils", "collection of tools", "convert text", "zsh",
-  "fish-like", "autosuggestion", "qr code", "bookmark", "search tool",
+  "terminal", "shell", "text editor", "file retriever", "personal organizer",
+  "file archiver", "fuzzy finder", "multiplexer", "todo", "task management",
+  "calendar", "time tracking", "productivity", "snippet", "clipboard", "cheat sheet",
+  "pager", "workflow", "automation", "coreutils", "findutils", "collection of tools",
+  "convert text", "zsh", "fish-like", "autosuggestion", "qr code", "bookmark",
+  "text expander", "emoji", "unicode", "timer", "countdown", "clock", "habit",
+  " focus", "trello", "basecamp", "roam", " motion", "timing", "contacts",
+  "calculator", "news", "drafts", "slides", "bash", "prompt", "iterm", "hyper", "vim",
+  "doom", "nano", "fzy", "skate", "most", "highlight", "tree", "exa", "find",
+  "parallel", "entr", "pet", "navi", "tldr", "man ", "dotfile", "rcm", "rename",
+  " filter", "pipe", "automator", "flashspace", "editor", "viewer", "tracker",
+  "search", "commands", "conversion", "convert", "base64", "ascii", "hex", "binary",
+  "grep", "sort", "diff", "join", "directory", "folder", "path", "file", "copy",
+  "move", "extract", "note", "task", "project", "goal", "date", "time", "unit", " cli",
+  "-cli", "tui ", "gui ", " gui", "desktop app", "shopping list", "to-do",
+  "business management", "calculations", "interactive applications", "tail(1)",
+  "cp(1)", " scripting", "command-line", "typing tutor", "ebay", "website cloner",
+  "alternative to ls", "cross-platform ls", "ls but with", "watch command",
+  "activity generator", "stream processing", "two ports of /bin/sh", "structured data",
+  "personal accounts", "openbsd vi", "alternative to rm", "data logger for your tesla",
+  "tmux", "text manipulation", "pastebin", "gnu readline", "taobao", "coffee roasters",
+  "beer brewing", "bricklink", "customer service", "collaborative planning",
+  "birthdays", "cyclists, runners", "portable logger", "sideloading",
+  "work management", "license manager", "dive log", "divelog", "online collaboration",
+  "context-specific actions", "posture reminding", "agency management", "scoreboard",
+  "mojibar", "esa app", "apps available by subscription", "virtual reality content",
+  "stand up once an hour", "application store", "programmable tooltip",
+  "digital workspace", "generate and manipulate maps", "application blocker",
+  "desktop toolbox", "optimize your workspace", "workspace organising",
+]
+exclude = [
+  "library for", "library to", "c library", "c++ library", "shared library",
+  "runtime library",
 ]
 
 [[heuristic]]
@@ -625,10 +962,14 @@ category = "Libraries"
 # a DNS library is DNS). What is left here is the generic C/system
 # plumbing: glib, libffi, boost, gettext, libtool.
 keywords = [
-  "library", "libraries", "bindings", "header files", "shared object",
-  "abi ", "foreign function", "abstractions framework", "perl lib",
-  # Very common shapes for a library that never says the word: "portable
-  # implementation of <spec>", "<language> port of <thing>", "framework
-  # for <x>". Safe only because Libraries runs last.
-  "implementation of", "port of", "framework", "routines", "simd", "malloc",
+  "library", "libraries", "bindings", "header files", "shared object", "abi ",
+  "foreign function", "abstractions framework", "perl lib", "implementation of",
+  "port of", "framework", "routines", "simd", "malloc", "api for", "wrapper",
+  "interface to", "interface for", "plugin for", "package for", "macros for",
+  "headers", "header-only", "algorithms", "async", "string", "utf-8", "utf8",
+  "internationalization", "glib", "x.org", "wayland", "utilities", "utility",
+  "implementation", "toolkit", "platform for", "engine", "module", "functions", "lib",
+  "binding for", "data structure", "virtual package", "psmtabbarcontrol",
+  "scanf for modern c++", "table maker for modern c++", "std::expected",
+  "hashmap and hashset", "tomcat use some native", "lock-free",
 ]

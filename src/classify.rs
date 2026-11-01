@@ -539,4 +539,57 @@ mod tests {
         assert_eq!(classified[0].source, ClassificationSource::Manual);
         assert_eq!(classified[0].note.as_deref(), Some("for CTF recon"));
     }
+
+    #[test]
+    fn midword_collisions_and_context_excludes_are_guarded() {
+        // "Facebook" contains "ebook", which used to pull Facebook C++ libraries
+        // into Documents & PDF before space-prefixing `" ebook"`.
+        let (cat, _) = classify(
+            "fbthrift",
+            "Facebook's branch of Apache Thrift, including a new C++ server",
+            None,
+        );
+        assert_ne!(cat, "Documents & PDF");
+
+        let (cat, _) = classify(
+            "folly",
+            "Collection of reusable C++ library artifacts developed at Facebook",
+            None,
+        );
+        assert_eq!(cat, "Libraries");
+
+        // "xcodeclangformat" contains "codec" across the word seam ("xcodec..."),
+        // which used to match Media & Graphics before space-prefixing `" codec"`.
+        let (cat, _) = classify(
+            "xcodeclangformat",
+            "Format code in Xcode with clang-format",
+            None,
+        );
+        assert_eq!(cat, "Dev Tools & Languages");
+
+        // 3D "point clouds" and "meshes" are graphics concepts, not Cloud & Infra
+        // or Networking.
+        let (cat, _) = classify(
+            "draco",
+            "Library for compressing and decompressing 3D geometric meshes and point clouds",
+            None,
+        );
+        assert_eq!(cat, "Media & Graphics");
+
+        // AI pair-programming and supply-chain security tools should land in their
+        // specific categories rather than generic build/productivity buckets.
+        let (cat, _) = classify(
+            "forgecode",
+            "AI-enabled pair programmer for Claude, GPT, O1, Grok, DeepSeek, and 300+ models",
+            None,
+        );
+        assert_eq!(cat, "AI & Machine Learning");
+
+        let (cat, _) = classify(
+            "depsguard",
+            "Supply-chain security scanner for dependency confusion and typosquatting",
+            None,
+        );
+        assert_eq!(cat, "Security");
+    }
 }
