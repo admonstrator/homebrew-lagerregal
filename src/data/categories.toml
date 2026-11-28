@@ -76,6 +76,8 @@ dangerzone = "Security"
 knockknock = "Security"
 mullvad-browser = "Security"
 qflipper = "Security"
+micro-snitch = "Security"
+little-snitch = "Security"
 
 # --- DNS ---
 bind = "DNS"
@@ -107,6 +109,7 @@ step-cli = "Cryptography"
 age = "Cryptography"
 sops = "Cryptography"
 certbot = "Cryptography"
+y509 = "Cryptography"
 
 # --- Monitoring & Observability ---
 prometheus = "Monitoring"
@@ -117,6 +120,7 @@ glances = "Monitoring"
 netdata = "Monitoring"
 telegraf = "Monitoring"
 livetail = "Monitoring"
+lazyjournal = "Monitoring"
 
 # --- Databases ---
 postgresql = "Databases"
@@ -148,7 +152,6 @@ colima = "Cloud & Infra"
 docker-credential-helper = "Cloud & Infra"
 dockviz = "Cloud & Infra"
 lazydocker = "Cloud & Infra"
-parallels = "Cloud & Infra"
 
 # --- Dev Tools & Languages ---
 vim = "Dev Tools & Languages"
@@ -197,6 +200,8 @@ mas = "Dev Tools & Languages"
 fauxpas = "Dev Tools & Languages"
 marble = "Dev Tools & Languages"
 udig = "Dev Tools & Languages"
+android-cli = "Dev Tools & Languages"
+device-mcp = "Dev Tools & Languages"
 
 # --- AI & Machine Learning ---
 cursor = "AI & Machine Learning"
@@ -209,6 +214,7 @@ lm-studio = "AI & Machine Learning"
 google-gemini = "AI & Machine Learning"
 upscayl = "AI & Machine Learning"
 whisper-cpp = "AI & Machine Learning"
+sbx = "AI & Machine Learning"
 
 # --- Media & Graphics ---
 figma = "Media & Graphics"
@@ -233,6 +239,7 @@ shottr = "Media & Graphics"
 viz = "Media & Graphics"
 canva = "Media & Graphics"
 google-trends = "Media & Graphics"
+kaset = "Media & Graphics"
 
 # --- Documents & PDF ---
 foxitreader = "Documents & PDF"
@@ -248,6 +255,7 @@ typora = "Documents & PDF"
 weasyprint = "Documents & PDF"
 tesseract-lang = "Documents & PDF"
 archivewebpage = "Documents & PDF"
+fancy-cat = "Documents & PDF"
 
 # --- System Utilities ---
 lagerregal = "System Utilities"
@@ -282,6 +290,8 @@ tabtab = "System Utilities"
 taskexplorer = "System Utilities"
 testdisk = "System Utilities"
 witr = "System Utilities"
+fuse-t = "System Utilities"
+launchcontrol = "System Utilities"
 
 # --- Communication & Browsers ---
 zoom = "Communication & Browsers"
@@ -347,6 +357,7 @@ vagrant = "Virtualization"
 multipass = "Virtualization"
 vmware-fusion = "Virtualization"
 crossover = "Virtualization"
+parallels = "Virtualization"
 
 # --- Peripherals & Input ---
 cmd-eikana = "Peripherals & Input"
