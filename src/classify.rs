@@ -123,7 +123,9 @@ pub fn classify(
     // packages with no useful description - e.g. the thousands of `font-*`
     // casks, which carry no `desc` at all - can still be caught by keywords
     // like "font-" without needing one curated entry per package.
-    let haystack = format!("{name} {desc}").to_lowercase();
+    // The trailing space lets space-wrapped keywords (" ide ", " ai ") match a
+    // word at the very end of the description too ("Small and lightweight IDE").
+    let haystack = format!("{name} {desc} ").to_lowercase();
     for h in &data.heuristic {
         if h.exclude.iter().any(|ex| haystack.contains(ex.as_str())) {
             continue;
@@ -591,5 +593,68 @@ mod tests {
             None,
         );
         assert_eq!(cat, "Security");
+    }
+
+    #[test]
+    fn exact_keywords_also_match_the_last_word_of_a_description() {
+        // " ide " is space-wrapped to stay exact; the haystack's trailing pad
+        // lets it hit an IDE named at the very end of the description.
+        let (cat, _) = classify("geany", "Small and lightweight IDE", None);
+        assert_eq!(cat, "Dev Tools & Languages");
+    }
+
+    #[test]
+    fn stems_that_grow_into_unrelated_words_are_guarded() {
+        // "repl" used to swallow "replacement", "ide" "identify", "scala"
+        // "scalable", "ast" "astronauts", " cli" "client library".
+        let (cat, _) = classify("dockfix", "Dock replacement", None);
+        assert_eq!(cat, "System Utilities");
+
+        let (cat, _) = classify("fdupes", "Identify or delete duplicate files", None);
+        assert_eq!(cat, "System Utilities");
+
+        let (cat, _) = classify("spaceship", "Zsh prompt for Astronauts", None);
+        assert_eq!(cat, "Productivity");
+
+        let (cat, _) = classify("libx11", "X.Org: Core X11 protocol client library", None);
+        assert_eq!(cat, "Libraries");
+
+        let (cat, _) = classify("eva", "Calculator REPL, similar to bc(1)", None);
+        assert_eq!(cat, "Dev Tools & Languages");
+    }
+
+    #[test]
+    fn music_and_video_streaming_is_media_not_networking() {
+        let (cat, _) = classify("spotify", "Music streaming service", None);
+        assert_eq!(cat, "Media & Graphics");
+
+        let (cat, _) = classify(
+            "kafka",
+            "Open-source distributed event streaming platform",
+            None,
+        );
+        assert_eq!(cat, "Databases");
+    }
+
+    #[test]
+    fn game_launchers_are_games_not_system_utilities() {
+        let (cat, _) = classify("prismlauncher", "Minecraft launcher", None);
+        assert_eq!(cat, "Games & Emulation");
+
+        let (cat, _) = classify("raycast-alt", "Keystroke launcher", None);
+        assert_eq!(cat, "System Utilities");
+    }
+
+    #[test]
+    fn apps_that_merely_use_encryption_are_not_cryptography() {
+        let (cat, _) = classify(
+            "threema",
+            "End-to-end encrypted instant messaging application",
+            None,
+        );
+        assert_eq!(cat, "Communication & Browsers");
+
+        let (cat, _) = classify("ccrypt", "Encrypt and decrypt files and streams", None);
+        assert_eq!(cat, "Cryptography");
     }
 }
